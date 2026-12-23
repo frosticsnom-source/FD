@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11130f">
+<title>Операция «Новогодний сюрприз»</title>
+<style>
+:root{--bg:#10120f;--panel:#191d17;--panel2:#20251d;--red:#b72b26;--red2:#e14a3e;--cream:#e8dfc7;--muted:#a9a58f;--green:#91a77a;--line:#454638;--gold:#c5a96b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#303326 0,#171a14 48%,#0d0f0c 100%);color:var(--cream);font-family:Georgia,"Times New Roman",serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:repeating-linear-gradient(0deg,transparent 0 3px,#000 4px);z-index:5}
+.wrap{width:min(920px,calc(100% - 28px));margin:0 auto;padding:24px 0 60px}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font:11px/1.5 monospace;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--line);padding:0 0 12px}
+.stamp{display:inline-block;border:2px solid var(--red2);color:var(--red2);padding:7px 10px;transform:rotate(-4deg);font:bold 12px monospace;letter-spacing:2px}
+.hero{text-align:center;padding:35px 12px 28px}
+.emblem{width:72px;height:72px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;color:var(--gold);font-size:34px}
+.kicker{font:12px monospace;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(28px,6vw,48px);line-height:1.08;margin:12px 0;color:#f1e8d2;text-transform:uppercase;letter-spacing:1px}
+.subtitle{color:var(--muted);font:13px/1.7 monospace;letter-spacing:1px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px 0}
+.card{background:linear-gradient(145deg,rgba(34,39,29,.97),rgba(22,25,20,.98));border:1px solid var(--line);padding:clamp(18px,4vw,30px);margin:18px 0;box-shadow:0 12px 35px #0005;position:relative}
+.card:before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--red)}
+.cardhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}
+h2{font-size:20px;margin:0;color:#f0e5cb}
+.label{font:10px monospace;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase}
+p{line-height:1.7;color:#d4ccb7}
+.small{font:12px/1.7 monospace;color:var(--muted)}
+button{border:1px solid var(--red2);background:var(--red);color:#fff1df;padding:13px 18px;font:bold 12px monospace;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;transition:.2s}
+button:hover{background:#d23a31;transform:translateY(-1px)}
+button.secondary{background:transparent;border-color:var(--gold);color:var(--gold)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+input{width:100%;background:#0e100d;border:1px solid #62614c;color:var(--cream);padding:14px 15px;font:16px monospace;outline:none;margin:8px 0 12px}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 2px #c5a96b22}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.notice{border-left:3px solid var(--gold);padding:10px 14px;background:#c5a96b0d;color:#d9cfb5;font-size:14px;line-height:1.6;margin:16px 0}
+.cipher{font:clamp(13px,2.4vw,17px)/2 monospace;letter-spacing:1.5px;word-break:break-word;background:#0b0d0a;border:1px dashed #65634e;padding:16px;color:#d7c99f}
+.hidden{display:none!important}
+.feedback{min-height:22px;font:12px monospace;margin:4px 0 10px}
+.ok{color:#a7c58c}.bad{color:#e77b70}
+.progress{display:flex;gap:7px;margin:18px 0}
+.dot{height:5px;flex:1;background:#414338}.dot.active{background:var(--red2)}.dot.done{background:var(--green)}
+.final{border:1px solid var(--gold);background:linear-gradient(135deg,#292b20,#171a14);padding:22px;text-align:center}
+.amount{font:bold clamp(36px,8vw,60px)/1 monospace;color:var(--gold);margin:20px 0}
+.letter{text-align:left;white-space:pre-line;font-size:16px;line-height:1.85;color:#e8dfc7}
+.footer{text-align:center;color:#777866;font:10px/1.8 monospace;letter-spacing:1.2px;padding:24px 8px}
+.seal{display:inline-block;border:2px solid var(--red);color:var(--red2);padding:8px 12px;font:bold 11px monospace;letter-spacing:2px;transform:rotate(-3deg);margin:12px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+@media(max-width:560px){.topline{font-size:9px}.stamp{font-size:9px}.cardhead{align-items:flex-start;flex-direction:column}.hero{padding-top:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline"><span>Союз советских новогодних республик</span><span>Архив · 31.12.2026</span></div>
+  <header class="hero">
+    <div class="emblem">☭</div>
+    <div class="kicker">Главное управление зимней магии</div>
+    <h1>Операция<br>«Новогодний сюрприз»</h1>
+    <div class="subtitle">ДОСЬЕ № 2500-НГ-26 · ДОСТУП ОГРАНИЧЕН</div>
+    <div class="rule"></div>
+    <div class="stamp">СОВЕРШЕННО СЕКРЕТНО</div>
+  </header>
+
+  <section class="card" id="intro">
+    <div class="cardhead"><h2>Входящий документ № 001</h2><span class="label">Для адресата</span></div>
+    <p>Внимание! В архив Главного управления поступило зашифрованное обращение. Отправитель — гражданин 16 лет, запрос имеет повышенную новогоднюю важность.</p>
+    <p>Для ознакомления с содержанием необходимо пройти две последовательные проверки и восстановить исходное послание.</p>
+    <div class="notice">Правила операции: внимательно читайте загадки, вводите ответы без спешки. Регистр букв не имеет значения.</div>
+    <button id="startBtn">Начать расследование →</button>
+  </section>
+
+  <div class="progress" aria-label="Прогресс"><div class="dot active" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div></div>
+
+  <section class="card hidden" id="stage1">
+    <div class="cardhead"><h2>Этап I. Ключ перестановки</h2><span class="label">Шифр № 01</span></div>
+    <p><b>Загадка:</b> Зимой это явление приходит с неба. Миллионы белых хлопьев кружатся в воздухе, укрывают землю и превращают обычный двор в зимнюю сказку. Как называется такое явление?</p>
+    <div class="small">ПОДСКАЗКА: нужно название явления из одного слова, а не отдельная снежинка.</div>
+    <input id="answer1" autocomplete="off" placeholder="Введите первое ключевое слово">
+    <div class="feedback" id="feedback1"></div>
+    <button id="check1">Проверить ключ</button>
+    <div id="stage1success" class="hidden">
+      <div class="notice"><b>Ключ принят.</b> Первая защита снята. Колонки исходной таблицы восстановлены по алфавитному порядку букв ключа. Полученный текст всё ещё зашифрован.</div>
+      <button class="secondary" id="toStage2">Перейти ко второму этапу →</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="stage2">
+    <div class="cardhead"><h2>Этап II. Ключ Виженера</h2><span class="label">Шифр № 02</span></div>
+    <p><b>Загадка:</b> Она — внучка главного зимнего волшебника, помогает ему поздравлять людей с Новым годом и обычно носит голубую или бело-голубую шубку. Кто она?</p>
+    <input id="answer2" autocomplete="off" placeholder="Введите второе ключевое слово">
+    <div class="feedback" id="feedback2"></div>
+    <button id="check2">Проверить ключ</button>
+    <div id="stage2success" class="hidden">
+      <div class="notice"><b>Второй ключ подтверждён.</b> Теперь система применит обратное преобразование Виженера и восстановит первоначальный текст.</div>
+      <button id="decodeBtn">Расшифровать документ →</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="result">
+    <div class="cardhead"><h2>Дешифровка завершена</h2><span class="label">Допуск подтверждён</span></div>
+    <div class="final">
+      <div class="stamp">СЕКРЕТНОЕ ОБРАЩЕНИЕ</div>
+      <div class="kicker">Новогодняя финансовая заявка</div>
+      <div class="amount">2 500 ₽</div>
+      <div class="letter" id="decodedText"></div>
+      <div class="seal">ПРИНЯТО К РАССМОТРЕНИЮ</div>
+    </div>
+    <p class="small">Документ успешно восстановлен. Окончательное решение остаётся за адресатом.</p>
+    <button id="printBtn" class="secondary">Распечатать расшифровку</button>
+  </section>
+
+  <div class="footer">ГЛАВНОЕ УПРАВЛЕНИЕ НОВОГОДНИХ ОПЕРАЦИЙ<br>«ВЕРИТЬ. ИСКАТЬ. РАСШИФРОВЫВАТЬ.»</div>
+</div>
+<script>
+const ALPHABET = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
+const KEY1 = "СНЕГОПАД";
+const KEY2 = "СНЕГУРОЧКА";
+const CIPHER = "ЫДХЦЙРГХУЪВЕДПЭЙФЙАЭВЯЁАЪЧБИЪПНВРЯУЙСОЁОГЫОЗПСКТАРЛСВЬРЬЫТЕЩОНАЧХСШТЬИТЯГАВЁЯГТЯШБТЭЬЬХЖСЬОЯОРРЦХГЪРЯЬСЬЕЕЦЫЫВТХЫУЕЦЫЬЬДРШИЗЁЙЪЩКБНЩЦЦЬЧУУБШПДЖВПБОЧЭЮЙЕЫРХНУЧОФМЕЖГЖПИШОРЕЯОЩУУСЙЭЦБНЬПЁЁЧУЫБКАГЧЯЩЙВЩЫШХФМЧАЕБЦУХСБРЧЯМПДАБЛНУАЮСЩГЧЬКТВАУГЬНЩЯТЬЬЕЕФЦЕБЬНТЫЧДЦУЯУЯШЗЖШГГВТУЪЧУДЕПКВЪЙ";
+const WORD_LENGTHS = [9, 3, 5, 5, 11, 3, 6, 2, 10, 7, 1, 7, 3, 6, 7, 6, 3, 8, 1, 8, 9, 2, 6, 5, 6, 1, 9, 4, 9, 3, 5, 1, 2, 14, 11, 12, 7, 9, 2, 8, 1, 4, 3, 3, 6, 7, 13, 7];
+
+function normalize(value) {
+  return value.toLocaleUpperCase("ru-RU").replaceAll("Ё","Ё").replace(/[^А-ЯЁ]/g,"");
+}
+function decryptColumnar(text, key) {
+  const width = key.length;
+  const rows = Math.ceil(text.length / width);
+  const remainder = text.length % width;
+  const order = [...Array(width).keys()].sort((a,b) => key[a].localeCompare(key[b],"ru"));
+  const columns = Array(width).fill("");
+  let offset = 0;
+  for (const originalColumn of order) {
+    const length = Math.floor(text.length / width) + (originalColumn < remainder ? 1 : 0);
+    columns[originalColumn] = text.slice(offset, offset + length);
+    offset += length;
+  }
+  let output = "";
+  for (let r=0; r<rows; r++) {
+    for (let c=0; c<width; c++) {
+      if (columns[c][r]) output += columns[c][r];
+    }
+  }
+  return output;
+}
+function decryptVigenere(text, key) {
+  let out = "";
+  for (let i=0; i<text.length; i++) {
+    const c = ALPHABET.indexOf(text[i]);
+    const k = ALPHABET.indexOf(key[i % key.length]);
+    out += ALPHABET[(c-k+ALPHABET.length)%ALPHABET.length];
+  }
+  return out;
+}
+function restoreSpaces(text, lengths) {
+  let pos = 0;
+  return lengths.map(n => {
+    const word = text.slice(pos,pos+n);
+    pos += n;
+    return word;
+  }).join(" ");
+}
+function show(id){document.getElementById(id).classList.remove("hidden")}
+function setProgress(n){
+  ["d1","d2","d3"].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    el.className="dot"+(i<n?" done":i===n?" active":"");
+  });
+}
+document.getElementById("startBtn").addEventListener("click",()=>{
+  show("stage1"); document.getElementById("intro").classList.add("hidden"); setProgress(0);
+  document.getElementById("stage1").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("check1").addEventListener("click",()=>{
+  const val=normalize(document.getElementById("answer1").value);
+  const f=document.getElementById("feedback1");
+  if(val===KEY1){
+    f.textContent="КЛЮЧ ВЕРНЫЙ. ДОСТУП К ЭТАПУ II РАЗРЕШЁН."; f.className="feedback ok";
+    show("stage1success"); setProgress(1);
+  } else {f.textContent="ОШИБКА КЛЮЧА. Перечитайте загадку и попробуйте ещё раз."; f.className="feedback bad";}
+});
+document.getElementById("toStage2").addEventListener("click",()=>{
+  show("stage2"); document.getElementById("stage2").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("check2").addEventListener("click",()=>{
+  const val=normalize(document.getElementById("answer2").value);
+  const f=document.getElementById("feedback2");
+  if(val===KEY2){
+    f.textContent="КЛЮЧ ВЕРНЫЙ. ВТОРАЯ ЗАЩИТА ГОТОВА К СНЯТИЮ."; f.className="feedback ok";
+    show("stage2success"); setProgress(2);
+  } else {f.textContent="ОШИБКА КЛЮЧА. Вспомните спутницу Деда Мороза."; f.className="feedback bad";}
+});
+document.getElementById("decodeBtn").addEventListener("click",()=>{
+  const afterTransposition=decryptColumnar(CIPHER,KEY1);
+  const decoded=decryptVigenere(afterTransposition,KEY2);
+  const message=restoreSpaces(decoded,WORD_LENGTHS);
+  document.getElementById("decodedText").textContent=message;
+  show("result"); setProgress(3);
+  document.getElementById("result").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("printBtn").addEventListener("click",()=>window.print());
+["answer1","answer2"].forEach((id,idx)=>{
+  document.getElementById(id).addEventListener("keydown",e=>{
+    if(e.key==="Enter") document.getElementById(idx===0?"check1":"check2").click();
+  });
+});
+</script>
+</body>
+</html>
