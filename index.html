@@ -3,24 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#11130f">
+<meta name="theme-color" content="#10251d">
 <title>Операция «Новогодний сюрприз»</title>
 <style>
 :root{--bg:#10120f;--panel:#191d17;--panel2:#20251d;--red:#b72b26;--red2:#e14a3e;--cream:#e8dfc7;--muted:#a9a58f;--green:#91a77a;--line:#454638;--gold:#c5a96b}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -20%,#303326 0,#171a14 48%,#0d0f0c 100%);color:var(--cream);font-family:Georgia,"Times New Roman",serif;min-height:100vh}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#31513d 0,#18271f 42%,#0b120f 100%);color:var(--cream);font-family:Georgia,"Times New Roman",serif;min-height:100vh;overflow-x:hidden}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;background:radial-gradient(circle at 12% 18%,#e8dfc7 0 1px,transparent 2px),radial-gradient(circle at 82% 32%,#e8dfc7 0 1px,transparent 2px),radial-gradient(circle at 55% 78%,#e8dfc7 0 1px,transparent 2px);background-size:140px 150px,190px 210px,230px 190px}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+#transitionFx{position:fixed;inset:0;pointer-events:none;z-index:20;display:grid;place-items:center;background:radial-gradient(circle,#e8dfc7aa 0%,#dcebd422 22%,transparent 62%);opacity:0;visibility:hidden}
+#transitionFx.play{visibility:visible;animation:holidayFlash .95s ease-out}
+#transitionFx span{font-size:clamp(34px,8vw,72px);filter:drop-shadow(0 4px 18px #0009);transform:scale(.4) rotate(-18deg);opacity:0}
+#transitionFx.play span{animation:snowflakePop .85s cubic-bezier(.16,.8,.25,1) forwards}
+@keyframes holidayFlash{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
+@keyframes snowflakePop{0%{opacity:0;transform:scale(.35) rotate(-25deg)}45%{opacity:1;transform:scale(1.15) rotate(12deg)}100%{opacity:0;transform:scale(1.7) rotate(35deg)}}
+@keyframes cardArrival{0%{opacity:0;transform:translateY(26px) scale(.985);filter:blur(4px)}65%{opacity:1;filter:blur(0)}100%{transform:translateY(0) scale(1)}}
+.card.arrive{animation:cardArrival .65s cubic-bezier(.2,.8,.2,1) both}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:repeating-linear-gradient(0deg,transparent 0 3px,#000 4px);z-index:5}
-.wrap{width:min(920px,calc(100% - 28px));margin:0 auto;padding:24px 0 60px}
+.wrap{width:min(920px,calc(100% - 28px));margin:0 auto;padding:24px 0 60px;position:relative;z-index:1}
 .topline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font:11px/1.5 monospace;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--line);padding:0 0 12px}
 .stamp{display:inline-block;border:2px solid var(--red2);color:var(--red2);padding:7px 10px;transform:rotate(-4deg);font:bold 12px monospace;letter-spacing:2px}
 .hero{text-align:center;padding:35px 12px 28px}
-.emblem{width:72px;height:72px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;color:var(--gold);font-size:34px}
+.emblem{width:78px;height:78px;border:1px solid #d6bd78;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;color:#f0d58b;font-size:36px;background:radial-gradient(circle,#45684b,#17291e);box-shadow:0 0 0 6px #d6bd7812,0 0 30px #d6bd7833}
 .kicker{font:12px monospace;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
 h1{font-size:clamp(28px,6vw,48px);line-height:1.08;margin:12px 0;color:#f1e8d2;text-transform:uppercase;letter-spacing:1px}
 .subtitle{color:var(--muted);font:13px/1.7 monospace;letter-spacing:1px}
 .rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px 0}
-.card{background:linear-gradient(145deg,rgba(34,39,29,.97),rgba(22,25,20,.98));border:1px solid var(--line);padding:clamp(18px,4vw,30px);margin:18px 0;box-shadow:0 12px 35px #0005;position:relative}
-.card:before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--red)}
+.card{background:linear-gradient(145deg,rgba(37,57,42,.97),rgba(17,29,23,.98));border:1px solid #59684c;padding:clamp(18px,4vw,30px);margin:18px 0;box-shadow:0 12px 35px #0005;position:relative}
+.card:before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:linear-gradient(var(--gold),var(--red2),var(--gold))}
 .cardhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}
 h2{font-size:20px;margin:0;color:#f0e5cb}
 .label{font:10px monospace;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase}
@@ -39,7 +49,7 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 2px #c5a96b22}
 .feedback{min-height:22px;font:12px monospace;margin:4px 0 10px}
 .ok{color:#a7c58c}.bad{color:#e77b70}
 .progress{display:flex;gap:7px;margin:18px 0}
-.dot{height:5px;flex:1;background:#414338}.dot.active{background:var(--red2)}.dot.done{background:var(--green)}
+.dot{height:6px;flex:1;background:#414f40;border-radius:8px}.dot.active{background:#e2c477;box-shadow:0 0 12px #e2c47777}.dot.done{background:#9dbd8c}
 .final{border:1px solid var(--gold);background:linear-gradient(135deg,#292b20,#171a14);padding:22px;text-align:center}
 .amount{font:bold clamp(36px,8vw,60px)/1 monospace;color:var(--gold);margin:20px 0}
 .letter{text-align:left;white-space:pre-line;font-size:16px;line-height:1.85;color:#e8dfc7}
@@ -50,13 +60,15 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="transitionFx" aria-hidden="true"><span>❄️</span></div>
 <div class="wrap">
   <div class="topline"><span>Союз советских новогодних республик</span><span>Архив · 31.12.2026</span></div>
   <header class="hero">
     <div class="emblem">☭</div>
-    <div class="kicker">Главное управление зимней магии</div>
+    <div class="kicker">✦ Главное управление зимней магии ✦</div>
     <h1>Операция<br>«Новогодний сюрприз»</h1>
-    <div class="subtitle">ДОСЬЕ № 2500-НГ-26 · ДОСТУП ОГРАНИЧЕН</div>
+    <div class="subtitle">ДОСЬЕ № 2500-НГ-26 · ДОСТУП ОГРАНИЧЕН<br>❄ ✦ ❄</div>
     <div class="rule"></div>
     <div class="stamp">СОВЕРШЕННО СЕКРЕТНО</div>
   </header>
@@ -165,9 +177,26 @@ function setProgress(n){
     el.className="dot"+(i<n?" done":i===n?" active":"");
   });
 }
+function playTransition(targetId){
+  const fx=document.getElementById("transitionFx");
+  fx.classList.remove("play"); void fx.offsetWidth; fx.classList.add("play");
+  const target=document.getElementById(targetId);
+  target.classList.remove("arrive"); void target.offsetWidth; target.classList.add("arrive");
+  setTimeout(()=>fx.classList.remove("play"),1000);
+}
+function scrollToStage(id){
+  playTransition(id);
+  setTimeout(()=>document.getElementById(id).scrollIntoView({behavior:"smooth",block:"start"}),120);
+}
+(function snowfall(){
+  const canvas=document.getElementById("snow"),ctx=canvas.getContext("2d");let w=0,h=0,flakes=[];
+  function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);const count=Math.min(95,Math.max(35,Math.floor(w/11)));flakes=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.2,s:.45+Math.random()*1.25,dr:(Math.random()-.5)*.55,a:.25+Math.random()*.55}));}
+  function frame(){ctx.clearRect(0,0,w,h);for(const f of flakes){f.y+=f.s;f.x+=f.dr+Math.sin(f.y/45)*.25;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}if(f.x>w+5)f.x=-5;if(f.x< -5)f.x=w+5;ctx.globalAlpha=f.a;ctx.fillStyle="#fff8df";ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;requestAnimationFrame(frame);}
+  addEventListener("resize",resize,{passive:true});resize();frame();
+})();
 document.getElementById("startBtn").addEventListener("click",()=>{
   show("stage1"); document.getElementById("intro").classList.add("hidden"); setProgress(0);
-  document.getElementById("stage1").scrollIntoView({behavior:"smooth"});
+  scrollToStage("stage1");
 });
 document.getElementById("check1").addEventListener("click",()=>{
   const val=normalize(document.getElementById("answer1").value);
@@ -178,7 +207,7 @@ document.getElementById("check1").addEventListener("click",()=>{
   } else {f.textContent="ОШИБКА КЛЮЧА. Перечитайте загадку и попробуйте ещё раз."; f.className="feedback bad";}
 });
 document.getElementById("toStage2").addEventListener("click",()=>{
-  show("stage2"); document.getElementById("stage2").scrollIntoView({behavior:"smooth"});
+  show("stage2"); scrollToStage("stage2");
 });
 document.getElementById("check2").addEventListener("click",()=>{
   const val=normalize(document.getElementById("answer2").value);
@@ -194,7 +223,7 @@ document.getElementById("decodeBtn").addEventListener("click",()=>{
   const message=restoreSpaces(decoded,WORD_LENGTHS);
   document.getElementById("decodedText").textContent=message;
   show("result"); setProgress(3);
-  document.getElementById("result").scrollIntoView({behavior:"smooth"});
+  scrollToStage("result");
 });
 document.getElementById("printBtn").addEventListener("click",()=>window.print());
 ["answer1","answer2"].forEach((id,idx)=>{
