@@ -470,10 +470,8 @@ document.getElementById("check2").addEventListener("click",()=>{
 document.getElementById("decodeBtn").addEventListener("click",()=>{
   const afterTransposition=decryptColumnar(CIPHER,KEY1);
   const decoded=decryptVigenere(afterTransposition,KEY2);
-  let message=restoreSpaces(decoded,WORD_LENGTHS);
-  // Убираем фиксированную сумму из текста обращения: сумма выбирается пользователем выше.
-  message=message.replace(/в размере\s+две тысячи пятьсот рублей/i,"в размере выбранной мной суммы");
-  document.getElementById("decodedText").textContent=message;
+  // Текст обращения оформлен отдельно от шифротекста, чтобы он читался естественно.
+  renderDecodedLetter();
   show("result"); setProgress(3);
   scrollToStage("result");
 });
@@ -483,9 +481,18 @@ document.getElementById("printBtn").addEventListener("click",()=>window.print())
 let selectedRequestAmount=2500;
 const amountOutput=document.getElementById("selectedAmount");
 const amountButtons=[...document.querySelectorAll(".amount-choice")];
+function renderDecodedLetter(){
+  const formattedAmount=new Intl.NumberFormat("ru-RU").format(selectedRequestAmount)+" ₽";
+  document.getElementById("decodedText").innerHTML=
+    "<strong>УВАЖАЕМЫЙ ДЕД МОРОЗ!</strong>\n\n"+
+    "ПРОШУ РАССМОТРЕТЬ ЗАЯВКУ НА ПОЛУЧЕНИЕ НОВОГОДНЕГО ПОДАРКА В ДЕНЕЖНОМ ЭКВИВАЛЕНТЕ. РАЗМЕР СУММЫ ВЫ УКАЗЫВАЕТЕ ПРИ ОФОРМЛЕНИЕ НОВОГОДНЕГО ДЕНЕЖНОГО ПОДАРКА.\n\n"+
+    "ПОЛУЧЕННЫЕ СРЕДСТВА ПЛАНИРУЕТСЯ НАПРАВИТЬ НА ЛИЧНЫЕ НУЖДЫ. ЗАЯВИТЕЛЬ ОБЯЗУЕТСЯ В СЛЕДУЮЩЕМ ГОДУ СТАРАТЬСЯ ЕЩЁ ЛУЧШЕ И НЕ ЗЛОУПОТРЕБЛЯТЬ НОВОГОДНИМИ ПРИВИЛЕГИЯМИ.\n\n"+
+    "БЛАГОДАРИМ ЗА ВНИМАНИЕ К ЗАЯВКЕ И НАДЕЕМСЯ НА ПОЛОЖИТЕЛЬНОЕ РЕШЕНИЕ.";
+}
 function setRequestAmount(value){
   selectedRequestAmount=value;
   amountOutput.textContent=new Intl.NumberFormat("ru-RU").format(value)+" ₽";
+  renderDecodedLetter();
   amountButtons.forEach(btn=>{
     const active=Number(btn.dataset.amount)===value;
     btn.classList.toggle("selected",active);
