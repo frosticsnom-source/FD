@@ -52,6 +52,35 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 2px #c5a96b22}
 .dot{height:6px;flex:1;background:#414f40;border-radius:8px}.dot.active{background:#e2c477;box-shadow:0 0 12px #e2c47777}.dot.done{background:#9dbd8c}
 .final{border:1px solid var(--gold);background:linear-gradient(135deg,#292b20,#171a14);padding:22px;text-align:center}
 .amount{font:bold clamp(36px,8vw,60px)/1 monospace;color:var(--gold);margin:20px 0}
+.amount-picker{margin:18px auto 8px;max-width:520px;text-align:center}
+.amount-caption{font:10px monospace;letter-spacing:1.6px;color:var(--muted);margin:12px 0}
+.amount-options{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.amount-choice{grid-column:span 2}
+.amount-choice:nth-child(4){grid-column:2 / span 2}
+.amount-choice:nth-child(5){grid-column:4 / span 2}
+.amount-choice{border:1px solid #78683f;background:#111a13;color:var(--cream);padding:12px 7px;font:bold 13px monospace;letter-spacing:.3px;text-transform:none}
+.amount-choice.selected{border-color:var(--gold);background:linear-gradient(145deg,#465438,#263526);color:#ffe7a2;box-shadow:0 0 0 1px #c5a96b55,0 0 18px #c5a96b33}
+.custom-amount-link{display:flex;align-items:center;justify-content:center;gap:9px;width:min(100%,290px);min-height:44px;margin:16px auto 5px;padding:11px 18px;border:1px solid #b99b5b;border-radius:3px;background:linear-gradient(135deg,#354a35 0%,#1b2b20 55%,#263526 100%);color:#f3dfaa;box-shadow:inset 0 0 0 1px #e6cf8a18,0 5px 16px #0005;font:bold 11px/1.3 monospace;letter-spacing:1px;text-decoration:none;text-transform:uppercase;position:relative;overflow:hidden;transition:border-color .22s ease,background .22s ease,box-shadow .22s ease,transform .22s ease}
+.custom-amount-link:before{content:"＋";display:grid;place-items:center;width:20px;height:20px;border:1px solid #c5a96b88;border-radius:50%;font:16px/1 monospace;color:#f0d58b;flex:0 0 auto}
+.custom-amount-link:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,#f3dfaa20 50%,transparent 75%);transform:translateX(-120%);transition:transform .55s ease}
+.custom-amount-link:hover{border-color:#f0d58b;background:linear-gradient(135deg,#465d42,#263a2b 60%,#354632);color:#fff0c4;box-shadow:0 0 0 1px #c5a96b33,0 0 22px #c5a96b35,0 7px 20px #0006;transform:translateY(-2px)}
+.custom-amount-link:hover:after{transform:translateX(120%)}
+.custom-amount-link:focus-visible{outline:2px solid #f0d58b;outline-offset:3px}
+.custom-amount-link:active{transform:translateY(0);box-shadow:inset 0 2px 8px #0006}
+.custom-amount-link.is-open{border-color:#91a77a;background:linear-gradient(135deg,#263a2b,#18271d);color:#d5e0c8}
+.custom-amount-link.is-open:before{content:"−"}
+.custom-amount-input{max-width:220px;margin:8px auto 0!important;text-align:center}
+.amount-selected-note{font:10px monospace;color:var(--muted);letter-spacing:1px;margin-top:12px}
+.support-launcher{position:fixed;right:18px;bottom:18px;z-index:40;border:1px solid var(--gold);background:linear-gradient(145deg,#314a35,#17271d);color:#f4dfaa;box-shadow:0 5px 22px #0009;padding:13px 16px}
+.support-panel{position:fixed;right:18px;bottom:78px;width:min(380px,calc(100vw - 28px));z-index:41;background:linear-gradient(145deg,#1d2c20,#101812);border:1px solid var(--gold);box-shadow:0 16px 50px #000b;padding:20px}
+.support-panel h2{font-size:18px;margin:0}
+.support-panel textarea{width:100%;min-height:120px;resize:vertical;background:#0e100d;border:1px solid #62614c;color:var(--cream);padding:13px;font:14px/1.5 monospace;margin:8px 0 12px;outline:none}
+.support-panel textarea:focus{border-color:var(--gold);box-shadow:0 0 0 2px #c5a96b22}
+.support-panel input{margin:7px 0 10px}
+.support-status{font:11px/1.6 monospace;min-height:20px;margin:8px 0;color:var(--muted)}
+.support-close{border:0;background:transparent;color:var(--gold);font-size:20px;padding:2px 6px}
+.hp-field{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important}
+@media(max-width:560px){.support-launcher{right:12px;bottom:12px;padding:12px}.support-panel{right:10px;bottom:70px}.amount-options{gap:6px}.amount-choice{font-size:12px;padding:11px 4px}}
 .letter{text-align:left;white-space:pre-line;font-size:16px;line-height:1.85;color:#e8dfc7}
 .footer{text-align:center;color:#777866;font:10px/1.8 monospace;letter-spacing:1.2px;padding:24px 8px}
 .seal{display:inline-block;border:2px solid var(--red);color:var(--red2);padding:8px 12px;font:bold 11px monospace;letter-spacing:2px;transform:rotate(-3deg);margin:12px}
@@ -76,10 +105,12 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 @keyframes yearGlow{from{text-shadow:0 0 8px #d7bd7044}to{text-shadow:0 0 24px #f0d58baa}}
 /* Отдельные эффекты проверки */
 .card.checking-ok{border-color:#d8bd70;box-shadow:0 0 0 1px #d8bd7066,0 0 34px #d8bd7055,0 12px 35px #0005}
+.card.accepted{border-color:#a6d18b!important;box-shadow:0 0 0 2px #91c77a88,0 0 30px #91c77a55,0 12px 35px #0005!important;transition:border-color .25s ease,box-shadow .25s ease}
+#check1:disabled,#check2:disabled{background:linear-gradient(135deg,#405b39,#263b2b);border-color:#91c77a;color:#e3f0d7;opacity:1;cursor:default}
 .card.checking-bad{border-color:#e14a3e;box-shadow:0 0 0 1px #e14a3e66,0 0 25px #e14a3e44}
-.card.fx-gold{animation:correctGold .9s ease}
-.card.fx-burst{animation:correctBurst .9s ease}
-.card.fx-green{animation:correctGreen .9s ease}
+.card.fx-gold{animation:correctGold .9s ease both}
+.card.fx-burst{animation:correctBurst .9s ease both}
+.card.fx-green{animation:correctGreen .9s ease both}
 .card.fx-shake{animation:wrongShake .48s ease}
 .card.fx-flash{animation:wrongFlash .62s ease}
 .card.fx-wobble{animation:wrongWobble .68s ease}
@@ -174,7 +205,23 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
     <div class="final">
       <div class="stamp">СЕКРЕТНОЕ ОБРАЩЕНИЕ</div>
       <div class="kicker">Новогодняя финансовая заявка</div>
-      <div class="amount">2 500 ₽</div>
+      <div class="amount-picker" aria-label="Выбор суммы новогодней заявки">
+        <div class="amount-caption">ВЫБЕРИТЕ СУММУ ЗАЯВКИ</div>
+        <div class="amount-options" id="amountOptions">
+          <button type="button" class="amount-choice" data-amount="1000">1 000 ₽</button>
+          <button type="button" class="amount-choice" data-amount="1500">1 500 ₽</button>
+          <button type="button" class="amount-choice" data-amount="2000">2 000 ₽</button>
+          <button type="button" class="amount-choice selected" data-amount="2500" aria-pressed="true">2 500 ₽</button>
+          <button type="button" class="amount-choice" data-amount="3000">3 000 ₽</button>
+          <span aria-hidden="true"></span>
+        </div>
+        <button type="button" class="custom-amount-link" id="customAmountToggle" aria-expanded="false" aria-controls="customAmountWrap">Выбрать своё количество</button>
+        <div id="customAmountWrap" class="hidden">
+          <input class="custom-amount-input" id="customAmount" type="number" min="1" max="1000000" step="1" inputmode="numeric" placeholder="Сумма в рублях" aria-label="Своя сумма в рублях">
+        </div>
+        <div class="amount-selected-note">ВЫБРАНО</div>
+        <div class="amount" id="selectedAmount">2 500 ₽</div>
+      </div>
       <div class="letter" id="decodedText"></div>
       <div class="seal">ПРИНЯТО К РАССМОТРЕНИЮ</div>
     </div>
@@ -184,6 +231,27 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 
   <div class="footer">ГЛАВНОЕ УПРАВЛЕНИЕ НОВОГОДНИХ ОПЕРАЦИЙ<br>«ВЕРИТЬ. ИСКАТЬ. РАСШИФРОВЫВАТЬ.»</div>
 </div>
+
+<button type="button" class="support-launcher" id="supportOpen" aria-expanded="false" aria-controls="supportPanel">✉ СВЯЗЬ СО ШТАБОМ</button>
+<section class="support-panel hidden" id="supportPanel" role="dialog" aria-modal="false" aria-labelledby="supportTitle">
+  <div class="cardhead">
+    <div><div class="label">СЛУЖБА ОБРАТНОЙ СВЯЗИ · № 001</div><h2 id="supportTitle">Связаться со штабом</h2></div>
+    <button type="button" class="support-close" id="supportClose" aria-label="Закрыть окно">×</button>
+  </div>
+  <p class="small">Есть вопрос или предложение? Напишите организатору операции. Сообщение отправится прямо с этой страницы.</p>
+  <form id="supportForm">
+    <label class="small" for="supportName">ВАШЕ ИМЯ (НЕОБЯЗАТЕЛЬНО)</label>
+    <input id="supportName" name="name" maxlength="80" autocomplete="name" placeholder="Как к вам обращаться">
+    <label class="small" for="supportEmail">ВАША ПОЧТА ДЛЯ ОТВЕТА (НЕОБЯЗАТЕЛЬНО)</label>
+    <input id="supportEmail" name="reply_to" type="email" maxlength="120" autocomplete="email" placeholder="example@mail.ru">
+    <label class="small" for="supportMessage">СООБЩЕНИЕ</label>
+    <textarea id="supportMessage" name="message" maxlength="3000" required placeholder="Напишите свой вопрос или предложение..."></textarea>
+    <input class="hp-field" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="_subject" value="Новое сообщение со страницы «Новогодний сюрприз»">
+    <div class="support-status" id="supportStatus" role="status" aria-live="polite"></div>
+    <button type="submit" id="supportSubmit">Отправить сообщение →</button>
+  </form>
+</section>
 <script>
 const ALPHABET = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
 const KEY1 = "СНЕГОПАД";
@@ -327,18 +395,40 @@ function launchParticles(card,type){
 }
 function animateCheck(stageId,buttonId,success){
   const card=document.getElementById(stageId),button=document.getElementById(buttonId);
-  if(card.dataset.checking==="true"||button.disabled)return false;
-  card.dataset.checking="true";card.classList.add("check-locked");button.disabled=true;
-  const type=success?"success":"error",variant=chooseFx(type);
+  // Принятый ключ нельзя проверять повторно: сохраняем состояние до перехода.
+  if(card.dataset.checking==="true"||card.dataset.accepted==="true"||button.disabled)return false;
+  card.dataset.checking="true";
+  card.classList.add("check-locked");
+  button.disabled=true;
+  const type=success?"success":"error";
+  const variant=chooseFx(type);
   card.classList.remove(...fxVariants.success,...fxVariants.error,"checking-ok","checking-bad");
   card.classList.add(success?"checking-ok":"checking-bad");
-  if(!reducedMotion){card.classList.add(variant);launchParticles(card,type);}
+  if(!reducedMotion){
+    card.classList.add(variant);
+    launchParticles(card,type);
+  }
+
   const duration=reducedMotion?40:(success?900:720);
-  window.setTimeout(()=>{
+  let finished=false;
+  const finish=()=>{
+    if(finished)return;
+    finished=true;
+    // Сначала фиксируем итоговое состояние, затем снимаем временные классы
+    // анимации в том же кадре — без возврата карточки к исходному виду.
+    if(success){
+      card.dataset.accepted="true";
+      card.classList.add("accepted");
+      button.textContent="Ключ принят ✓";
+      button.disabled=true;
+    } else {
+      button.disabled=false;
+    }
     card.classList.remove(...fxVariants.success,...fxVariants.error,"checking-ok","checking-bad","check-locked");
     card.dataset.checking="false";
-    if(!success)button.disabled=false;
-  },duration);
+    if(!success) card.classList.remove("accepted");
+  };
+  window.setTimeout(finish,duration);
   return true;
 }
 
@@ -348,7 +438,7 @@ document.getElementById("startBtn").addEventListener("click",()=>{
 });
 document.getElementById("check1").addEventListener("click",()=>{
   const card=document.getElementById("stage1"),button=document.getElementById("check1");
-  if(card.dataset.checking==="true")return;
+  if(card.dataset.checking==="true"||card.dataset.accepted==="true")return;
   const val=normalize(document.getElementById("answer1").value);
   const f=document.getElementById("feedback1");
   const correct=val===KEY1;
@@ -365,7 +455,7 @@ document.getElementById("toStage2").addEventListener("click",()=>{
 });
 document.getElementById("check2").addEventListener("click",()=>{
   const card=document.getElementById("stage2");
-  if(card.dataset.checking==="true")return;
+  if(card.dataset.checking==="true"||card.dataset.accepted==="true")return;
   const val=normalize(document.getElementById("answer2").value);
   const f=document.getElementById("feedback2");
   const correct=val===KEY2;
@@ -380,12 +470,81 @@ document.getElementById("check2").addEventListener("click",()=>{
 document.getElementById("decodeBtn").addEventListener("click",()=>{
   const afterTransposition=decryptColumnar(CIPHER,KEY1);
   const decoded=decryptVigenere(afterTransposition,KEY2);
-  const message=restoreSpaces(decoded,WORD_LENGTHS);
+  let message=restoreSpaces(decoded,WORD_LENGTHS);
+  // Убираем фиксированную сумму из текста обращения: сумма выбирается пользователем выше.
+  message=message.replace(/в размере\s+две тысячи пятьсот рублей/i,"в размере выбранной мной суммы");
   document.getElementById("decodedText").textContent=message;
   show("result"); setProgress(3);
   scrollToStage("result");
 });
 document.getElementById("printBtn").addEventListener("click",()=>window.print());
+
+// Выбор суммы в итоговом документе
+let selectedRequestAmount=2500;
+const amountOutput=document.getElementById("selectedAmount");
+const amountButtons=[...document.querySelectorAll(".amount-choice")];
+function setRequestAmount(value){
+  selectedRequestAmount=value;
+  amountOutput.textContent=new Intl.NumberFormat("ru-RU").format(value)+" ₽";
+  amountButtons.forEach(btn=>{
+    const active=Number(btn.dataset.amount)===value;
+    btn.classList.toggle("selected",active);
+    btn.setAttribute("aria-pressed",String(active));
+  });
+}
+amountButtons.forEach(btn=>btn.addEventListener("click",()=>{
+  document.getElementById("customAmountWrap").classList.add("hidden");
+  document.getElementById("customAmount").value="";
+  document.getElementById("customAmountToggle").textContent="Выбрать своё количество";
+  setRequestAmount(Number(btn.dataset.amount));
+}));
+document.getElementById("customAmountToggle").addEventListener("click",()=>{
+  const wrap=document.getElementById("customAmountWrap");
+  const opening=wrap.classList.contains("hidden");
+  wrap.classList.toggle("hidden",!opening);
+  const toggle=document.getElementById("customAmountToggle");
+  toggle.textContent=opening?"Скрыть своё количество":"Выбрать своё количество";
+  toggle.classList.toggle("is-open",opening);
+  toggle.setAttribute("aria-expanded",String(opening));
+  if(opening)document.getElementById("customAmount").focus();
+});
+document.getElementById("customAmount").addEventListener("input",e=>{
+  const value=Number(e.target.value);
+  if(Number.isInteger(value)&&value>=1&&value<=1000000)setRequestAmount(value);
+});
+
+// Окно обратной связи. FormSubmit отправляет сообщение без открытия почтового клиента.
+const supportPanel=document.getElementById("supportPanel");
+const supportOpen=document.getElementById("supportOpen");
+function setSupportOpen(open){
+  supportPanel.classList.toggle("hidden",!open);
+  supportOpen.setAttribute("aria-expanded",String(open));
+  if(open)document.getElementById("supportMessage").focus();
+}
+supportOpen.addEventListener("click",()=>setSupportOpen(supportPanel.classList.contains("hidden")));
+document.getElementById("supportClose").addEventListener("click",()=>setSupportOpen(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!supportPanel.classList.contains("hidden"))setSupportOpen(false)});
+document.getElementById("supportForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const form=e.currentTarget,submit=document.getElementById("supportSubmit"),status=document.getElementById("supportStatus");
+  const message=document.getElementById("supportMessage").value.trim();
+  if(!message){status.textContent="Сначала напишите сообщение.";return;}
+  submit.disabled=true;status.textContent="Отправка сообщения…";
+  const data=new FormData(form);
+  data.set("_subject","Новое сообщение со страницы «Новогодний сюрприз»");
+  data.set("_template","table");
+  data.set("Страница","Операция «Новогодний сюрприз»");
+  data.set("Выбранная сумма",new Intl.NumberFormat("ru-RU").format(selectedRequestAmount)+" ₽");
+  try{
+    const response=await fetch("https://formsubmit.co/ajax/frosticsnom@gmail.com",{method:"POST",body:data,headers:{Accept:"application/json"}});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok||result.success===false)throw new Error(result.message||"Не удалось отправить сообщение.");
+    status.textContent="Сообщение отправлено. Штаб получил ваше обращение.";
+    form.reset();
+  }catch(error){
+    status.textContent="Не удалось отправить. Проверьте подключение к интернету и попробуйте ещё раз.";
+  }finally{submit.disabled=false;}
+});
 ["answer1","answer2"].forEach((id,idx)=>{
   document.getElementById(id).addEventListener("keydown",e=>{
     if(e.key==="Enter") document.getElementById(idx===0?"check1":"check2").click();
