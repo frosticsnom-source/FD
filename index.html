@@ -56,6 +56,48 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 2px #c5a96b22}
 .footer{text-align:center;color:#777866;font:10px/1.8 monospace;letter-spacing:1.2px;padding:24px 8px}
 .seal{display:inline-block;border:2px solid var(--red);color:var(--red2);padding:8px 12px;font:bold 11px monospace;letter-spacing:2px;transform:rotate(-3deg);margin:12px}
 hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+
+/* Новогодние часы и обратный отсчёт */
+.time-panel{display:grid;grid-template-columns:1fr 1.35fr;gap:12px;margin:0 0 20px}
+.time-box{border:1px solid #78683f;background:linear-gradient(145deg,#202c20dd,#101a14ee);padding:16px 18px;position:relative;overflow:hidden;box-shadow:0 8px 26px #0004}
+.time-box:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#d7bd7020 50%,transparent 65%);transform:translateX(-100%);animation:goldSweep 8s ease-in-out infinite}
+@keyframes goldSweep{0%,65%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+.time-label{font:10px monospace;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:9px}
+.clock-time{font:bold clamp(24px,4vw,34px)/1.1 monospace;color:#f3e7c7;letter-spacing:1px;font-variant-numeric:tabular-nums;text-shadow:0 0 18px #d5b66b35}
+.clock-date{font:11px/1.6 monospace;color:var(--muted);margin-top:7px;text-transform:capitalize}
+.countdown-title{text-align:center;font:11px monospace;letter-spacing:2px;color:var(--gold);margin:22px 0 12px}
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.time-unit{text-align:center;min-width:0;border:1px solid #5b6146;background:#0d1510c9;padding:12px 5px 9px;position:relative}
+.time-number{font:bold clamp(22px,4.2vw,34px)/1.1 monospace;color:#f0d58b;font-variant-numeric:tabular-nums;text-shadow:0 0 14px #c5a96b33;display:block;transition:transform .22s ease,color .22s ease}
+.time-number.tick{animation:numberTick .32s ease}
+@keyframes numberTick{0%{transform:translateY(-5px);opacity:.45}100%{transform:translateY(0);opacity:1}}
+.time-unit span:last-child{display:block;font:9px monospace;letter-spacing:1px;color:var(--muted);margin-top:7px}
+.new-year-message{text-align:center;color:#f0d58b;font:bold clamp(17px,3vw,25px) monospace;letter-spacing:1px;padding:12px 4px;text-shadow:0 0 20px #d7bd70aa;animation:yearGlow 2s ease-in-out infinite alternate}
+@keyframes yearGlow{from{text-shadow:0 0 8px #d7bd7044}to{text-shadow:0 0 24px #f0d58baa}}
+/* Отдельные эффекты проверки */
+.card.checking-ok{border-color:#d8bd70;box-shadow:0 0 0 1px #d8bd7066,0 0 34px #d8bd7055,0 12px 35px #0005}
+.card.checking-bad{border-color:#e14a3e;box-shadow:0 0 0 1px #e14a3e66,0 0 25px #e14a3e44}
+.card.fx-gold{animation:correctGold .9s ease}
+.card.fx-burst{animation:correctBurst .9s ease}
+.card.fx-green{animation:correctGreen .9s ease}
+.card.fx-shake{animation:wrongShake .48s ease}
+.card.fx-flash{animation:wrongFlash .62s ease}
+.card.fx-wobble{animation:wrongWobble .68s ease}
+@keyframes correctGold{0%{transform:scale(1)}25%{transform:scale(1.012);box-shadow:0 0 38px #f4d47caa}100%{transform:scale(1)}}
+@keyframes correctBurst{0%{transform:scale(1)}35%{transform:scale(1.018);filter:brightness(1.35)}100%{transform:scale(1);filter:none}}
+@keyframes correctGreen{0%{box-shadow:0 0 0 #91c77a00}45%{box-shadow:0 0 0 3px #91c77a88,0 0 34px #91c77a77}100%{box-shadow:0 12px 35px #0005}}
+@keyframes wrongShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes wrongFlash{0%,100%{filter:none}25%{filter:brightness(1.55);box-shadow:0 0 0 2px #e14a3e,0 0 32px #e14a3e99}55%{filter:brightness(.92)}}
+@keyframes wrongWobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-.45deg)}50%{transform:rotate(.45deg)}75%{transform:rotate(-.2deg)}}
+.fx-particle{position:fixed;z-index:30;pointer-events:none;font-size:17px;animation:particleFly .95s ease-out forwards;filter:drop-shadow(0 0 5px #f0d58b)}
+@keyframes particleFly{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(150deg) scale(1.3)}}
+.card.check-locked button{pointer-events:none}
+@media(max-width:560px){.time-panel{grid-template-columns:1fr}.time-box{padding:13px 15px}.countdown{gap:5px}.time-unit{padding:10px 2px 8px}.time-unit span:last-child{font-size:8px;letter-spacing:.4px}}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ #snow{display:none!important}
+}
+
 @media(max-width:560px){.topline{font-size:9px}.stamp{font-size:9px}.cardhead{align-items:flex-start;flex-direction:column}.hero{padding-top:26px}}
 </style>
 </head>
@@ -72,6 +114,25 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
     <div class="rule"></div>
     <div class="stamp">СОВЕРШЕННО СЕКРЕТНО</div>
   </header>
+
+
+  <section class="time-panel" aria-label="Время Сарапула и обратный отсчёт">
+    <div class="time-box">
+      <div class="time-label">⌖ САРАПУЛ · УДМУРТИЯ</div>
+      <div class="clock-time" id="sarApulTime">--:--:--</div>
+      <div class="clock-date" id="sarApulDate">Загрузка даты…</div>
+    </div>
+    <div class="time-box">
+      <div class="time-label">✦ ДО НАСТУПЛЕНИЯ 2027 ГОДА</div>
+      <div class="countdown" id="countdown">
+        <div class="time-unit"><span class="time-number" id="cdDays">00</span><span>ДНИ</span></div>
+        <div class="time-unit"><span class="time-number" id="cdHours">00</span><span>ЧАСЫ</span></div>
+        <div class="time-unit"><span class="time-number" id="cdMinutes">00</span><span>МИНУТЫ</span></div>
+        <div class="time-unit"><span class="time-number" id="cdSeconds">00</span><span>СЕКУНДЫ</span></div>
+      </div>
+      <div class="new-year-message hidden" id="newYearMessage">🎄 С НОВЫМ 2027 ГОДОМ! 🎄</div>
+    </div>
+  </section>
 
   <section class="card" id="intro">
     <div class="cardhead"><h2>Входящий документ № 001</h2><span class="label">Для адресата</span></div>
@@ -179,7 +240,7 @@ function setProgress(n){
 }
 function playTransition(targetId){
   const fx=document.getElementById("transitionFx");
-  fx.classList.remove("play"); void fx.offsetWidth; fx.classList.add("play");
+  fx.classList.remove("play"); fx.querySelector("span").textContent=["❄️","✦","✨"][Math.floor(Math.random()*3)]; void fx.offsetWidth; fx.classList.add("play");
   const target=document.getElementById(targetId);
   target.classList.remove("arrive"); void target.offsetWidth; target.classList.add("arrive");
   setTimeout(()=>fx.classList.remove("play"),1000);
@@ -189,33 +250,132 @@ function scrollToStage(id){
   setTimeout(()=>document.getElementById(id).scrollIntoView({behavior:"smooth",block:"start"}),120);
 }
 (function snowfall(){
-  const canvas=document.getElementById("snow"),ctx=canvas.getContext("2d");let w=0,h=0,flakes=[];
-  function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);const count=Math.min(95,Math.max(35,Math.floor(w/11)));flakes=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.2,s:.45+Math.random()*1.25,dr:(Math.random()-.5)*.55,a:.25+Math.random()*.55}));}
-  function frame(){ctx.clearRect(0,0,w,h);for(const f of flakes){f.y+=f.s;f.x+=f.dr+Math.sin(f.y/45)*.25;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}if(f.x>w+5)f.x=-5;if(f.x< -5)f.x=w+5;ctx.globalAlpha=f.a;ctx.fillStyle="#fff8df";ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;requestAnimationFrame(frame);}
-  addEventListener("resize",resize,{passive:true});resize();frame();
-})();
+  const canvas=document.getElementById("snow");
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced) return;
+  const ctx=canvas.getContext("2d");let w=0,h=0,flakes=[],raf=0;
+  function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);const count=Math.min(75,Math.max(28,Math.floor(w/15)));flakes=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*1.8,s:.4+Math.random()*1,dr:(Math.random()-.5)*.45,a:.2+Math.random()*.45}));}
+  function frame(){ctx.clearRect(0,0,w,h);for(const f of flakes){f.y+=f.s;f.x+=f.dr+Math.sin(f.y/55)*.2;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}if(f.x>w+5)f.x=-5;if(f.x< -5)f.x=w+5;ctx.globalAlpha=f.a;ctx.fillStyle="#fff8df";ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;raf=requestAnimationFrame(frame);}
+  addEventListener("resize",resize,{passive:true});document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(!raf)frame()});resize();frame();
+})();;
+
+const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SARAPUL_ZONE="Europe/Samara";
+const NEW_YEAR_INSTANT=Date.parse("2026-12-31T20:00:00Z");
+const clockTimeEl=document.getElementById("sarApulTime");
+const clockDateEl=document.getElementById("sarApulDate");
+const dateFormatter=new Intl.DateTimeFormat("ru-RU",{timeZone:SARAPUL_ZONE,weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const timeFormatter=new Intl.DateTimeFormat("ru-RU",{timeZone:SARAPUL_ZONE,hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+function updateSarapulClock(){
+  const now=new Date();
+  clockTimeEl.textContent=timeFormatter.format(now);
+  clockDateEl.textContent=dateFormatter.format(now);
+}
+const countdownIds=["cdDays","cdHours","cdMinutes","cdSeconds"];
+let previousCountdown=["","","",""];
+function updateCountdown(){
+  const remaining=NEW_YEAR_INSTANT-Date.now();
+  if(remaining<=0){
+    document.getElementById("countdown").classList.add("hidden");
+    document.getElementById("newYearMessage").classList.remove("hidden");
+    return;
+  }
+  const total=Math.floor(remaining/1000);
+  const values=[
+    String(Math.floor(total/86400)).padStart(2,"0"),
+    String(Math.floor((total%86400)/3600)).padStart(2,"0"),
+    String(Math.floor((total%3600)/60)).padStart(2,"0"),
+    String(total%60).padStart(2,"0")
+  ];
+  values.forEach((value,i)=>{
+    const el=document.getElementById(countdownIds[i]);
+    if(value!==previousCountdown[i]){
+      el.textContent=value;
+      if(!reducedMotion){el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick");}
+      previousCountdown[i]=value;
+    }
+  });
+}
+updateSarapulClock();updateCountdown();
+setInterval(updateSarapulClock,1000);
+setInterval(updateCountdown,1000);
+
+const fxVariants={success:["fx-gold","fx-burst","fx-green"],error:["fx-shake","fx-flash","fx-wobble"]};
+const lastFx={success:-1,error:-1};
+function chooseFx(type){
+  const options=fxVariants[type];
+  let index=Math.floor(Math.random()*options.length);
+  if(options.length>1&&index===lastFx[type])index=(index+1+Math.floor(Math.random()*(options.length-1)))%options.length;
+  lastFx[type]=index;return options[index];
+}
+function launchParticles(card,type){
+  if(reducedMotion)return;
+  const symbols=type==="success"?["✦","✧","❄","✦","✧"]:["❄","✧","✦"];
+  const rect=card.getBoundingClientRect();
+  for(let i=0;i<9;i++){
+    const particle=document.createElement("span");
+    particle.className="fx-particle";
+    particle.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    particle.style.left=(rect.left+rect.width*(.18+Math.random()*.64))+"px";
+    particle.style.top=(rect.top+rect.height*(.2+Math.random()*.6))+"px";
+    particle.style.setProperty("--dx",((Math.random()-.5)*150)+"px");
+    particle.style.setProperty("--dy",(-25-Math.random()*105)+"px");
+    particle.style.color=type==="success"?"#f0d58b":"#dcebdc";
+    document.body.appendChild(particle);
+    particle.addEventListener("animationend",()=>particle.remove(),{once:true});
+  }
+}
+function animateCheck(stageId,buttonId,success){
+  const card=document.getElementById(stageId),button=document.getElementById(buttonId);
+  if(card.dataset.checking==="true"||button.disabled)return false;
+  card.dataset.checking="true";card.classList.add("check-locked");button.disabled=true;
+  const type=success?"success":"error",variant=chooseFx(type);
+  card.classList.remove(...fxVariants.success,...fxVariants.error,"checking-ok","checking-bad");
+  card.classList.add(success?"checking-ok":"checking-bad");
+  if(!reducedMotion){card.classList.add(variant);launchParticles(card,type);}
+  const duration=reducedMotion?40:(success?900:720);
+  window.setTimeout(()=>{
+    card.classList.remove(...fxVariants.success,...fxVariants.error,"checking-ok","checking-bad","check-locked");
+    card.dataset.checking="false";
+    if(!success)button.disabled=false;
+  },duration);
+  return true;
+}
+
 document.getElementById("startBtn").addEventListener("click",()=>{
   show("stage1"); document.getElementById("intro").classList.add("hidden"); setProgress(0);
   scrollToStage("stage1");
 });
 document.getElementById("check1").addEventListener("click",()=>{
+  const card=document.getElementById("stage1"),button=document.getElementById("check1");
+  if(card.dataset.checking==="true")return;
   const val=normalize(document.getElementById("answer1").value);
   const f=document.getElementById("feedback1");
-  if(val===KEY1){
+  const correct=val===KEY1;
+  if(!animateCheck("stage1","check1",correct))return;
+  if(correct){
     f.textContent="КЛЮЧ ВЕРНЫЙ. ДОСТУП К ЭТАПУ II РАЗРЕШЁН."; f.className="feedback ok";
-    show("stage1success"); setProgress(1);
-  } else {f.textContent="ОШИБКА КЛЮЧА. Перечитайте загадку и попробуйте ещё раз."; f.className="feedback bad";}
+    window.setTimeout(()=>{show("stage1success");setProgress(1);},280);
+  } else {
+    f.textContent="ОШИБКА КЛЮЧА. Перечитайте загадку и попробуйте ещё раз."; f.className="feedback bad";
+  }
 });
 document.getElementById("toStage2").addEventListener("click",()=>{
   show("stage2"); scrollToStage("stage2");
 });
 document.getElementById("check2").addEventListener("click",()=>{
+  const card=document.getElementById("stage2");
+  if(card.dataset.checking==="true")return;
   const val=normalize(document.getElementById("answer2").value);
   const f=document.getElementById("feedback2");
-  if(val===KEY2){
+  const correct=val===KEY2;
+  if(!animateCheck("stage2","check2",correct))return;
+  if(correct){
     f.textContent="КЛЮЧ ВЕРНЫЙ. ВТОРАЯ ЗАЩИТА ГОТОВА К СНЯТИЮ."; f.className="feedback ok";
-    show("stage2success"); setProgress(2);
-  } else {f.textContent="ОШИБКА КЛЮЧА. Вспомните спутницу Деда Мороза."; f.className="feedback bad";}
+    window.setTimeout(()=>{show("stage2success");setProgress(2);},280);
+  } else {
+    f.textContent="ОШИБКА КЛЮЧА. Вспомните спутницу Деда Мороза."; f.className="feedback bad";
+  }
 });
 document.getElementById("decodeBtn").addEventListener("click",()=>{
   const afterTransposition=decryptColumnar(CIPHER,KEY1);
